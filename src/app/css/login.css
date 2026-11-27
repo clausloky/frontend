@@ -1,0 +1,27 @@
+.container {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-form {
+    width: 100%;
+    max-width: 350px;
+    height: auto;
+    padding: 40px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    align-items: center;
+
+    background: var(--card-background);
+    border-radius: 20px;
+
+    box-shadow: 
+        0 10px 30px rgba(120, 80, 30, 0.12),
+        0 2px 8px rgba(120, 80, 30, 0.06);
+}

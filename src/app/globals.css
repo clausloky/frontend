@@ -1,27 +1,53 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+:root{
+    --primary:#2692eb;
+    --white: #ffffff;
+    --secondary:#f9ffc4;
+    --third:#fff282;
+    --background:#f8fafc;
+    --card-background:#f8fafc;
+    --text:#0f172a;
+    --radius:12px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+body{
+    min-height:100vh;
+    font-family:system-ui,sans-serif;
+
+    background: 
+        linear-gradient(
+            rgba(0, 0, 0, 0.25),
+            rgba(0, 0, 0, 0.25)
+        ), linear-gradient(
+            135deg,
+            #fff8e7,
+            #ffedc2,
+            #ffe0a3
+        );
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
+body::before {
+    content: "";
+
+    position: fixed;
+    inset: 0;
+
+    background-image: url("./assets/cloud-background2.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    opacity: 0.1;
+
+    z-index: -1;
+}
+
+.container{
+    width:min(1200px,90%);
+    margin:auto;
 }
