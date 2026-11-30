@@ -1,0 +1,17 @@
+.profile-image-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: min(100%, 540px);
+  margin: 0 auto;
+  padding: 24px;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 16px;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+}
+
+.profile-image-form .input {
+  min-height: 46px;
+}

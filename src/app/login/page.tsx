@@ -1,13 +1,16 @@
 "use client";
 
+import { useState } from "react";
 import "@/css/login.css";
 import "@/css/components.css";
 
 import { useRouter } from "next/navigation";
 import { API_URL } from "../../../constants";
+import { AuthSession, saveSession } from "../auth/session";
 
 export default function LoginPage() {
   const router = useRouter();
+  const [error, setError] = useState("");
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -22,6 +25,7 @@ export default function LoginPage() {
     console.log("Iniciando sesión...");
 
     try {
+      setError("");
       const res = await fetch(`${API_URL}/auth/login`, {
         headers: {"Content-Type": "application/json"},
         method: "POST",
@@ -31,14 +35,26 @@ export default function LoginPage() {
       
       const resData = await res.json();
 
-      if (res.status === 201) {
+      if (res.ok) {
+        const session: AuthSession = {
+          userId: resData.userId,
+          name: resData.name,
+          email: resData.email,
+          role: resData.role,
+        };
+        saveSession(session);
         router.push("/dashboard");
       }
 
-      else throw resData;
-    } catch (e) {
-      // Mostrar error al usuario
-
+      else {
+        setError(
+          Array.isArray(resData.message)
+            ? resData.message.join(", ")
+            : resData.message || "No se pudo iniciar sesión.",
+        );
+      }
+    } catch {
+      setError("No se pudo conectar con el servidor.");
     }
   };
 
@@ -62,6 +78,8 @@ export default function LoginPage() {
           placeholder="Contraseña"
           required
         />
+
+        {error && <p role="alert">{error}</p>}
 
         <div
           className="btn-group"

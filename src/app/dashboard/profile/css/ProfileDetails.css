@@ -1,0 +1,19 @@
+.profile-page .profile-card {
+  padding: 26px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 18px;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+}
+
+.profile-page .profile-card p {
+  margin: 12px 0;
+  color: #334155;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.profile-page .profile-card strong {
+  color: #0f172a;
+}

@@ -98,9 +98,9 @@
 
     background: linear-gradient(
         to bottom,
-        #ffb310 0%,
-        #ffd000 70%,
-        #d19900 100%
+        #fff9e6 0%,
+        #f8f0e2 70%,
+        #fff5d6 100%
     );
     color: black;
 
@@ -142,7 +142,37 @@
     color: black;
     border: black solid 1px;
     width: 100%;
-    padding: 10px;
+    padding: 15px;
+    border-radius: 10px;
+    text-decoration: none;
+
+    display: flex;
+
+    font-weight: 500;
+
+    transition: all 0.3s ease;
+}
+
+.sidebar-menu-content a:hover {
+    color: rgb(255, 255, 255);
+    background-color: #ffa115;
+    border: transparent solid 1px;
+    width: 100%;
+    padding: 15px;
+    border-radius: 10px;
+    text-decoration: none;
+
+    display: flex;
+
+    font-weight: 500;
+}
+
+.sidebar-menu-content .active {
+    color: rgb(0, 0, 0);
+    background-color: #ffce73;
+    border: #000000 solid 1px;
+    width: 100%;
+    padding: 15px;
     border-radius: 10px;
     text-decoration: none;
 

@@ -1,6 +1,7 @@
 import "@/css/components.css";
 import "./css/dashboard.css";
 import SidebarMenu from "./_components/SidebarMenu";
+import { AuthProvider } from "../auth/AuthProvider";
 
 export default function DashboardLayout({
   children,
@@ -8,12 +9,14 @@ export default function DashboardLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <div className="main-container">
+    <AuthProvider>
+      <div className="main-container">
 
-      <SidebarMenu />
+        <SidebarMenu />
 
-      {children}
+        {children}
 
-    </div>
+      </div>
+    </AuthProvider>
   );
 }

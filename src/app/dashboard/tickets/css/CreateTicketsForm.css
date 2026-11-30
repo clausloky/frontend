@@ -1,0 +1,46 @@
+.tickets-create-section h2 {
+  margin: 0 0 16px;
+  color: #0f172a;
+  font-size: 1.5rem;
+}
+
+.create-tickets-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: min(100%, 540px);
+  margin: 0 auto;
+  padding: 24px;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 16px;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+}
+
+.create-tickets-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #0f172a;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.create-tickets-form .input {
+  min-height: 46px;
+  background: #fff;
+}
+
+.create-tickets-form .btn {
+  align-self: center;
+  width: min(100%, 280px);
+}
+
+.tickets-create-section > p {
+  max-width: 700px;
+  margin: 12px auto;
+  color: #334155;
+  font-size: 1rem;
+  line-height: 1.7;
+}
